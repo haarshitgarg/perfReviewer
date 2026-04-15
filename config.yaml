@@ -1,0 +1,60 @@
+# Performance Review Scraper - Configuration
+# Fill this out on your work PC before running the scraper scripts
+
+# ─── Identity ────────────────────────────────────────────────────────────────
+user:
+  name: "Harshit Garg"
+  email: ""             # Your work git commit email
+  gitlab_username: ""   # Your GitLab username (used to filter MRs/commits/branches)
+  jira_username: ""     # Your Jira login email
+
+# ─── GitLab ──────────────────────────────────────────────────────────────────
+gitlab:
+  base_url: ""          # e.g. https://gitlab.yourcompany.com  (no trailing slash)
+  access_token: ""      # Personal Access Token — GitLab > User Settings > Access Tokens
+                        # Scopes needed: read_api, read_user, read_repository
+  # Groups or namespaces to search projects in (leave empty to search all accessible)
+  groups:
+    - ""                # e.g. "team-backend", "org/subgroup"
+
+  # Specific project paths to include (optional — overrides group search if set)
+  # Format: "namespace/project-name"
+  projects:
+    - ""                # e.g. "myteam/my-service"
+
+# ─── Jira ────────────────────────────────────────────────────────────────────
+jira:
+  base_url: ""          # e.g. https://yourcompany.atlassian.net  (no trailing slash)
+  api_token: ""         # Atlassian API token: https://id.atlassian.com/manage-profile/security/api-tokens
+                        # For self-hosted Jira: use a Personal Access Token
+  auth_type: "token"    # "token" (Jira Cloud) | "pat" (self-hosted / Data Center)
+
+  # Project keys to scrape tickets from
+  projects:
+    - ""                # e.g. "PROJ", "BACKEND", "INFRA"
+
+  # Statuses to include (leave empty to include all)
+  include_statuses: []  # e.g. ["Done", "In Review", "Closed"]
+
+  # Extra JQL appended to the base query (optional)
+  extra_jql: ""         # e.g. "AND sprint in closedSprints()"
+
+# ─── Review Periods (quarters) ───────────────────────────────────────────────
+# Adjust to match JLR's financial year if different
+quarters:
+  Q1:
+    start: "2025-04-01"
+    end:   "2025-06-30"
+  Q2:
+    start: "2025-07-01"
+    end:   "2025-09-30"
+  Q3:
+    start: "2025-10-01"
+    end:   "2025-12-31"
+  Q4:
+    start: "2026-01-01"
+    end:   "2026-03-31"
+
+# ─── Output ──────────────────────────────────────────────────────────────────
+output:
+  data_dir: "data"      # Scraped JSON files land here: data/Q1_raw.json etc.

@@ -1,0 +1,14 @@
+# Scraped output — DO NOT commit (may contain sensitive info)
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Secrets (just in case)
+*.env
+.env
